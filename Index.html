@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Controle de Estoque</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Controle de Estoque</h1>
+        <p class="subtitle">Entrada, saída e histórico de produtos com salvamento automático</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="btnResetar">Resetar dados</button>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <!-- Cadastrar Produto -->
+      <section class="card">
+        <h2>1. Cadastrar Produto</h2>
+        <form id="formProduto">
+          <div class="form-row">
+            <div>
+              <label for="sku">SKU / Código</label>
+              <input id="sku" required placeholder="Ex: PRD-001" />
+            </div>
+            <div>
+              <label for="nome">Nome do produto</label>
+              <input id="nome" required placeholder="Ex: Teclado Mecânico" />
+            </div>
+            <div>
+              <label for="minimo">Estoque mínimo</label>
+              <input id="minimo" type="number" min="0" value="5" required />
+            </div>
+          </div>
+          <button type="submit">Salvar Produto</button>
+          <div id="msgProduto" class="msg"></div>
+        </form>
+      </section>
+
+      <!-- Registrar Entrada / Saída -->
+      <section class="card">
+        <h2>2. Entrada ou Saída</h2>
+        <form id="formMov">
+          <div class="form-row">
+            <div>
+              <label for="produtoSelect">Produto</label>
+              <select id="produtoSelect" required></select>
+            </div>
+            <div>
+              <label for="tipoMov">Tipo de movimentação</label>
+              <select id="tipoMov" required>
+                <option value="ENTRADA">Entrada (+)</option>
+                <option value="SAIDA">Saída (-)</option>
+              </select>
+            </div>
+            <div>
+              <label for="qtdMov">Quantidade</label>
+              <input id="qtdMov" type="number" min="1" value="1" required />
+            </div>
+            <div>
+              <label for="obsMov">Observação (opcional)</label>
+              <input id="obsMov" placeholder="Ex: Compra NF 104 / Pedido #88" />
+            </div>
+          </div>
+          <button type="submit">Registrar Movimentação</button>
+          <div id="msgMov" class="msg"></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="grid-tables">
+      <!-- Tabela de Produtos -->
+      <section class="card">
+        <h2>Saldo Atual dos Produtos</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Produto</th>
+                <th>Saldo</th>
+                <th>Mínimo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaProdutos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Histórico de Movimentações -->
+      <section class="card">
+        <h2>Histórico de Movimentações</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data/Hora</th>
+                <th>Produto</th>
+                <th>Tipo</th>
+                <th>Qtd</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaMov"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
